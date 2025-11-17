@@ -6,8 +6,9 @@ class MongoDBSync {
     constructor() {
         // MongoDB Data API credentials
         // Get these from: https://www.mongodb.com/docs/atlas/app-services/data-api/
-        this.dataApiUrl = 'https://data.mongodb-api.com/app/ads-lanka-mart-xxxxx/endpoint/data/v1';
-        this.apiKey = ''; // Will be set after user creates API key
+        this.dataApiUrl = 'https://data.mongodb-api.com/app/ads-lanka-mart-qujpd/endpoint/data/v1';
+        this.apiKey = 'YOUR_API_KEY_HERE'; // Replace with your Data API key from MongoDB
+        this.mongoUri = 'mongodb+srv://adslankamart:adslankamart@cluster0.6yuunvu.mongodb.net/';
         this.isMongoDBReady = false;
         this.initMongoDB();
     }

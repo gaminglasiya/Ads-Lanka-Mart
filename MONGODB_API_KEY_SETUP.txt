@@ -1,0 +1,146 @@
+🍃 MONGODB ATLAS - SETUP YOUR DATA API KEY
+============================================
+
+You have the connection string! Now let's get the Data API key to make it work.
+
+YOUR CONNECTION STRING:
+=======================
+mongodb+srv://adslankamart:adslankamart@cluster0.6yuunvu.mongodb.net/
+
+✅ Username: adslankamart
+✅ Password: adslankamart
+✅ Cluster: cluster0.6yuunvu.mongodb.net
+
+---
+
+STEP 1: ENABLE DATA API
+=======================
+
+1. Go to MongoDB Atlas: https://cloud.mongodb.com
+2. Login with your account
+3. Select your project → Click "Cluster0"
+4. Go to "App Services" (left menu)
+5. Click "Create an App"
+6. Name it: "ads-lanka-mart"
+7. Click "Create"
+
+Wait for creation (1-2 minutes)
+
+---
+
+STEP 2: ENABLE DATA API
+=======================
+
+1. In your new App, click "Data API"
+2. Toggle "Enable Data API" → Turn it ON
+3. Copy the Data API URL:
+   Example: https://data.mongodb-api.com/app/YOUR-APP-ID/endpoint/data/v1
+
+4. Save this URL!
+
+---
+
+STEP 3: CREATE API KEY
+======================
+
+1. Go to "App Users" in your app
+2. Click "Create a User"
+3. Type: API Key
+4. Click "Create"
+5. Copy the generated API Key (looks like a long string)
+6. Save it safely!
+
+---
+
+STEP 4: UPDATE YOUR WEBSITE
+===========================
+
+Edit file: js/mongodb-sync.js
+
+Find these lines (around line 6-9):
+```javascript
+this.dataApiUrl = 'https://data.mongodb-api.com/app/ads-lanka-mart-qujpd/endpoint/data/v1';
+this.apiKey = 'YOUR_API_KEY_HERE';
+```
+
+Replace with YOUR values:
+```javascript
+this.dataApiUrl = 'YOUR_DATA_API_URL_HERE';
+this.apiKey = 'YOUR_API_KEY_HERE';
+```
+
+Example (replace with your actual values):
+```javascript
+this.dataApiUrl = 'https://data.mongodb-api.com/app/123abc456def/endpoint/data/v1';
+this.apiKey = 'abc123def456xyz789...';
+```
+
+---
+
+STEP 5: TEST CONNECTION
+=======================
+
+1. Save the changes
+2. Go to your website: https://ads-lanka-mart.netlify.app
+3. Open Developer Tools (F12)
+4. Go to Console tab
+5. Post a test ad
+6. Should show: "✅ Ad saved to MongoDB! Visible to everyone now!"
+
+---
+
+STEP 6: COMMIT & PUSH
+====================
+
+In PowerShell:
+cd "c:\Users\Rezox\Desktop\Ads Lanka Mart"
+git add .
+git commit -m "Add: MongoDB API credentials"
+git push origin main
+
+Your website will auto-deploy! 🚀
+
+---
+
+✨ AFTER SETUP:
+===============
+
+✅ Ads save to MongoDB cloud
+✅ Anyone can see all ads
+✅ Real-time sync across devices
+✅ 100% FREE forever
+✅ Automatic backups
+
+---
+
+📚 HELPFUL LINKS:
+=================
+
+MongoDB Atlas: https://cloud.mongodb.com
+Data API Docs: https://www.mongodb.com/docs/atlas/app-services/data-api/
+Create App: https://www.mongodb.com/docs/atlas/app-services/
+
+---
+
+TROUBLESHOOTING:
+================
+
+Problem: "Cannot use import statement outside a module"
+Solution: This is normal, doesn't affect functionality
+
+Problem: "CORS error" when posting ads
+Solution: MongoDB Data API should allow it automatically
+
+Problem: Ads not syncing
+Solution:
+1. Check API key is correct
+2. Check Data API URL is correct
+3. Check database name: ads-lanka-mart
+4. Check collection name: ads
+5. Clear browser cache (Ctrl+Shift+Delete)
+
+---
+
+🎉 YOU'RE ALL SET!
+
+Just get the Data API URL and Key, update mongodb-sync.js, and you're live! ✨
