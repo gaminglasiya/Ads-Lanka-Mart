@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Ads - Ads Lanka Mart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>🛍️ Ads Lanka Mart</h1>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">All Ads</a></li>
+                    <li><a href="browse.html" class="active">Browse</a></li>
+                    <li><a href="post-ad.html">Post</a></li>
+                    <li><a href="my-ads.html">My Ads</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="post-btn" onclick="window.location.href='post-ad.html'">
+                    + Post Your Ad Free
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Search Bar -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-wrapper">
+                <input type="text" id="searchInput" placeholder="Search ads..." class="search-input">
+                <button onclick="performSearch()" class="search-btn">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="browse-wrapper">
+            <!-- Sidebar Filters -->
+            <aside class="sidebar">
+                <h3>Filters</h3>
+                
+                <div class="filter-group">
+                    <h4>Category</h4>
+                    <select id="categoryFilter" onchange="applyFilters()">
+                        <option value="">All Categories</option>
+                        <option value="vehicles">Vehicles</option>
+                        <option value="phones">Phones & Tablets</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="property">Property</option>
+                        <option value="jobs">Jobs</option>
+                        <option value="fashion">Fashion & Accessories</option>
+                        <option value="furniture">Furniture</option>
+                        <option value="services">Services</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Price Range</h4>
+                    <input type="number" id="minPrice" placeholder="Min" onchange="applyFilters()">
+                    <input type="number" id="maxPrice" placeholder="Max" onchange="applyFilters()">
+                </div>
+
+                <div class="filter-group">
+                    <h4>City/District</h4>
+                    <select id="locationFilter" onchange="applyFilters()">
+                        <option value="">All Locations</option>
+                        <option value="colombo">Colombo</option>
+                        <option value="gampaha">Gampaha</option>
+                        <option value="kandy">Kandy</option>
+                        <option value="jaffna">Jaffna</option>
+                        <option value="matara">Matara</option>
+                        <option value="galle">Galle</option>
+                        <option value="anuradhapura">Anuradhapura</option>
+                        <option value="kegalle">Kegalle</option>
+                        <option value="kalutara">Kalutara</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <h4>Condition</h4>
+                    <label><input type="checkbox" value="new" onchange="applyFilters()"> New</label>
+                    <label><input type="checkbox" value="like-new" onchange="applyFilters()"> Like New</label>
+                    <label><input type="checkbox" value="used" onchange="applyFilters()"> Used</label>
+                </div>
+
+                <button onclick="resetFilters()" class="reset-btn">Reset Filters</button>
+            </aside>
+
+            <!-- Listings -->
+            <div class="listings-section">
+                <div class="listings-header">
+                    <h2 id="listingsTitle">Browse All Ads</h2>
+                    <div class="sort-options">
+                        <label>Sort by:</label>
+                        <select id="sortBy" onchange="applySort()">
+                            <option value="latest">Latest First</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="listingsContainer" class="listings-grid">
+                    <!-- Listings loaded here -->
+                </div>
+
+                <div id="noResults" class="no-results" style="display:none;">
+                    <p>No ads found. Try adjusting your filters or search terms.</p>
+                    <button onclick="window.location.href='post-ad.html'" class="cta-btn">
+                        Post Your Ad
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Ads Lanka Mart</h3>
+                    <p>Your trusted platform for buying and selling goods locally in Sri Lanka</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="browse.html">Browse Ads</a></li>
+                        <li><a href="post-ad.html">Post Ad</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ads Lanka Mart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/db.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-database.js"></script>
+    <script src="js/firebase-sync.js"></script>
+    <script src="js/browse.js"></script>
+</body>
+</html>

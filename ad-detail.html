@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Detail - Ads Lanka Mart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>🛍️ Ads Lanka Mart</h1>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">All Ads</a></li>
+                    <li><a href="browse.html">Browse</a></li>
+                    <li><a href="post-ad.html">Post</a></li>
+                    <li><a href="my-ads.html">My Ads</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="post-btn" onclick="window.location.href='post-ad.html'">
+                    + Post Your Ad Free
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="ad-detail-wrapper">
+            <div class="ad-detail-main">
+                <!-- Image Gallery -->
+                <div class="image-gallery">
+                    <div class="main-image">
+                        <img id="mainImage" src="" alt="Product Image">
+                    </div>
+                    <div class="thumbnail-images" id="thumbnails">
+                        <!-- Thumbnails loaded here -->
+                    </div>
+                </div>
+
+                <!-- Ad Information -->
+                <div class="ad-info">
+                    <h1 id="adTitle"></h1>
+                    <div class="price-condition">
+                        <div class="price" id="adPrice"></div>
+                        <div class="condition" id="adCondition"></div>
+                    </div>
+
+                    <div class="ad-details-grid">
+                        <div class="detail-item">
+                            <label>Category:</label>
+                            <span id="adCategory"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Location:</label>
+                            <span id="adLocation"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Posted:</label>
+                            <span id="adDate"></span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Ad ID:</label>
+                            <span id="adId"></span>
+                        </div>
+                    </div>
+
+                    <div class="description">
+                        <h3>Description</h3>
+                        <p id="adDescription"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <aside class="ad-sidebar">
+                <div class="seller-card">
+                    <h3>Seller Information</h3>
+                    <div class="seller-info">
+                        <p><strong>Name:</strong> <span id="sellerName"></span></p>
+                        <p><strong>Location:</strong> <span id="sellerLocation"></span></p>
+                    </div>
+                    <div class="contact-buttons">
+                        <button class="btn-call" onclick="callSeller()">
+                            📞 Call Seller
+                        </button>
+                        <button class="btn-message" onclick="messageSeller()">
+                            💬 Send Message
+                        </button>
+                    </div>
+                    <div class="seller-contact" id="sellerContactDetails"></div>
+                </div>
+
+                <div class="safety-tips">
+                    <h3>Safety Tips</h3>
+                    <ul>
+                        <li>✓ Meet in public places</li>
+                        <li>✓ Inspect items before payment</li>
+                        <li>✓ Use cash or verified payment</li>
+                        <li>✓ Don't share personal info</li>
+                        <li>✓ Trust your instincts</li>
+                    </ul>
+                </div>
+
+                <button class="btn-report" onclick="reportAd()">
+                    🚩 Report This Ad
+                </button>
+            </aside>
+        </div>
+
+        <!-- Related Listings -->
+        <section class="related-listings">
+            <h2>Related Ads</h2>
+            <div class="listings-grid" id="relatedListings">
+                <!-- Related ads loaded here -->
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2>Contact Seller</h2>
+            <div id="modalContactInfo"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Ads Lanka Mart</h3>
+                    <p>Your trusted platform for buying and selling goods locally in Sri Lanka</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="browse.html">Browse Ads</a></li>
+                        <li><a href="post-ad.html">Post Ad</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ads Lanka Mart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-database.js"></script>
+    <script src="js/firebase-sync.js"></script>
+    <script src="js/ad-detail.js"></script>
+</body>
+</html>

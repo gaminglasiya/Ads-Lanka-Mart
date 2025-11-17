@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Your Ad Free - Ads Lanka Mart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>🛍️ Ads Lanka Mart</h1>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">All Ads</a></li>
+                    <li><a href="browse.html">Browse</a></li>
+                    <li><a href="post-ad.html" class="active">Post</a></li>
+                    <li><a href="my-ads.html">My Ads</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="form-wrapper">
+            <div class="form-header">
+                <h1>Post Your Ad For Free</h1>
+                <p>It takes less than 5 minutes</p>
+            </div>
+
+            <form id="adForm" class="ad-form">
+                <!-- Contact Information -->
+                <fieldset>
+                    <legend>Your Contact Information</legend>
+                    
+                    <div class="form-group">
+                        <label for="name">Full Name *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">City/District *</label>
+                        <select id="location" name="location" required>
+                            <option value="">Select Location</option>
+                            <option value="colombo">Colombo</option>
+                            <option value="gampaha">Gampaha</option>
+                            <option value="kandy">Kandy</option>
+                            <option value="jaffna">Jaffna</option>
+                            <option value="matara">Matara</option>
+                            <option value="galle">Galle</option>
+                            <option value="anuradhapura">Anuradhapura</option>
+                            <option value="kegalle">Kegalle</option>
+                            <option value="kalutara">Kalutara</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <!-- Ad Details -->
+                <fieldset>
+                    <legend>Ad Details</legend>
+                    
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+                        <select id="category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="vehicles">Vehicles</option>
+                            <option value="phones">Phones & Tablets</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="property">Property</option>
+                            <option value="jobs">Jobs</option>
+                            <option value="fashion">Fashion & Accessories</option>
+                            <option value="furniture">Furniture</option>
+                            <option value="services">Services</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="title">Ad Title *</label>
+                        <input type="text" id="title" name="title" placeholder="e.g., iPhone 13 Pro - Excellent Condition" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description *</label>
+                        <textarea id="description" name="description" rows="6" placeholder="Describe your item in detail..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Price (LKR) *</label>
+                        <input type="number" id="price" name="price" placeholder="0.00" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="condition">Condition *</label>
+                        <select id="condition" name="condition" required>
+                            <option value="">Select Condition</option>
+                            <option value="new">New</option>
+                            <option value="like-new">Like New</option>
+                            <option value="used">Used</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <!-- Images -->
+                <fieldset>
+                    <legend>Add Photos</legend>
+                    <p class="help-text">Add up to 5 photos. First photo will be the cover image.</p>
+                    
+                    <div class="form-group">
+                        <label for="images">Upload Photos</label>
+                        <input type="file" id="images" name="images" multiple accept="image/*">
+                        <div id="imagePreview" class="image-preview"></div>
+                    </div>
+                </fieldset>
+
+                <!-- Checkboxes -->
+                <fieldset>
+                    <legend>Confirm</legend>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="terms" name="terms" required>
+                            I agree to the Terms & Conditions
+                        </label>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="safety" name="safety" required>
+                            I understand the Safety Tips and will meet only in public places
+                        </label>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="submit-btn">Post Your Ad For Free</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Safety Tips</h3>
+                    <ul>
+                        <li>Meet in public places</li>
+                        <li>Inspect items before buying</li>
+                        <li>Use cash or verified payment</li>
+                        <li>Don't share personal info</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ads Lanka Mart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-database.js"></script>
+    <script src="js/firebase-sync.js"></script>
+    <script src="js/post-ad.js"></script>
+</body>
+</html>

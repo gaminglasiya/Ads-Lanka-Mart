@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ads Lanka Mart - Buy & Sell Classifieds in Sri Lanka</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>🛍️ Ads Lanka Mart</h1>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="active">All Ads</a></li>
+                    <li><a href="browse.html">Browse</a></li>
+                    <li><a href="post-ad.html">Post</a></li>
+                    <li><a href="my-ads.html">My Ads</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li id="userInfo"><a href="login.html" class="login-link">🔐 Login</a></li>
+                </ul>
+                <button class="post-btn" onclick="window.location.href='post-ad.html'">
+                    + Post Your Ad Free
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Buy & Sell Anything Locally</h2>
+            <p>Fast, Free & Easy - Connect with Buyers and Sellers in Your Area</p>
+            <div class="search-wrapper">
+                <input type="text" id="heroSearch" placeholder="What are you looking for?" class="search-input">
+                <button onclick="performSearch()" class="search-btn">Search</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories">
+        <div class="container">
+            <h2>Browse Categories</h2>
+            <div class="category-grid">
+                <a href="browse.html?category=vehicles" class="category-card">
+                    <div class="category-icon">🚗</div>
+                    <h3>Vehicles</h3>
+                    <p id="vehicles-count">0 ads</p>
+                </a>
+                <a href="browse.html?category=phones" class="category-card">
+                    <div class="category-icon">📱</div>
+                    <h3>Phones & Tablets</h3>
+                    <p id="phones-count">0 ads</p>
+                </a>
+                <a href="browse.html?category=electronics" class="category-card">
+                    <div class="category-icon">💻</div>
+                    <h3>Electronics</h3>
+                    <p id="electronics-count">0 ads</p>
+                </a>
+                <a href="browse.html?category=property" class="category-card">
+                    <div class="category-icon">🏠</div>
+                    <h3>Property</h3>
+                    <p id="property-count">0 ads</p>
+                </a>
+                <a href="browse.html?category=jobs" class="category-card">
+                    <div class="category-icon">💼</div>
+                    <h3>Jobs</h3>
+                    <p id="jobs-count">0 ads</p>
+                </a>
+                <a href="browse.html?category=fashion" class="category-card">
+                    <div class="category-icon">👗</div>
+                    <h3>Fashion & Accessories</h3>
+                    <p id="fashion-count">0 ads</p>
+                </a>
+                <a href="browse.html?category=furniture" class="category-card">
+                    <div class="category-icon">🛋️</div>
+                    <h3>Furniture</h3>
+                    <p id="furniture-count">0 ads</p>
+                </a>
+                <a href="browse.html?category=services" class="category-card">
+                    <div class="category-icon">🔧</div>
+                    <h3>Services</h3>
+                    <p id="services-count">0 ads</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section class="featured-listings">
+        <div class="container">
+            <h2>Featured Listings</h2>
+            <div class="listings-grid" id="featuredListings">
+                <!-- Dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How it Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Browse Ads</h3>
+                    <p>Browse thousands of ads in your category</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Contact Seller</h3>
+                    <p>Contact sellers directly via phone or message</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Meet & Deal</h3>
+                    <p>Meet the seller and negotiate the price</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Complete Purchase</h3>
+                    <p>Complete your purchase safely and securely</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta">
+        <div class="container">
+            <h2>Start Selling Today</h2>
+            <p>Post your ad for free and reach thousands of potential buyers</p>
+            <button class="cta-btn" onclick="window.location.href='post-ad.html'">
+                Post Your Ad Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Ads Lanka Mart</h3>
+                    <p>Your trusted platform for buying and selling goods locally in Sri Lanka</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="browse.html">Browse Ads</a></li>
+                        <li><a href="post-ad.html">Post Ad</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="browse.html?category=vehicles">Vehicles</a></li>
+                        <li><a href="browse.html?category=phones">Phones</a></li>
+                        <li><a href="browse.html?category=property">Property</a></li>
+                        <li><a href="browse.html?category=jobs">Jobs</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Safety Tips</h3>
+                    <ul>
+                        <li>Meet in public places</li>
+                        <li>Inspect items before buying</li>
+                        <li>Use cash or verified payment</li>
+                        <li>Don't share personal info</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ads Lanka Mart. All rights reserved. Free classifieds platform.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-database.js"></script>
+    <script src="js/firebase-sync.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

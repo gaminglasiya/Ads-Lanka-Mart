@@ -1,0 +1,488 @@
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+/* Tablets (768px and down) */
+@media (max-width: 768px) {
+    /* Navigation */
+    .nav-wrapper {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-menu {
+        order: 3;
+        width: 100%;
+        flex-direction: column;
+        gap: 15px;
+        padding-top: 15px;
+        border-top: 1px solid #eee;
+    }
+
+    .post-btn {
+        padding: 8px 15px;
+        font-size: 12px;
+    }
+
+    /* Hero */
+    .hero-content h2 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .search-wrapper {
+        flex-direction: column;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    /* Categories */
+    .category-grid {
+        grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    }
+
+    .category-icon {
+        font-size: 36px;
+    }
+
+    .category-card h3 {
+        font-size: 14px;
+    }
+
+    /* Listings */
+    .listings-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+    }
+
+    .listing-image {
+        height: 150px;
+    }
+
+    /* How it works */
+    .how-it-works h2 {
+        font-size: 28px;
+    }
+
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    /* CTA */
+    .cta h2 {
+        font-size: 28px;
+    }
+
+    .cta p {
+        font-size: 16px;
+    }
+
+    /* Browse page */
+    .browse-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: relative;
+        top: auto;
+    }
+
+    .listings-header {
+        flex-direction: column;
+        gap: 15px;
+        align-items: flex-start;
+    }
+
+    /* Form */
+    .form-wrapper {
+        padding: 20px;
+    }
+
+    /* Ad Detail */
+    .ad-detail-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .main-image {
+        height: 300px;
+    }
+
+    .ad-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Contact */
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    /* Footer */
+    .footer-content {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+}
+
+/* Mobile (480px and down) */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    /* Logo */
+    .logo h1 {
+        font-size: 18px;
+    }
+
+    /* Navigation */
+    .nav-menu {
+        gap: 10px;
+    }
+
+    .nav-menu a {
+        font-size: 13px;
+    }
+
+    /* Hero */
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero-content h2 {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .search-wrapper {
+        gap: 8px;
+    }
+
+    .search-input {
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .search-btn {
+        padding: 12px 20px;
+        font-size: 14px;
+    }
+
+    /* Sections */
+    .categories,
+    .featured-listings,
+    .how-it-works,
+    .cta {
+        padding: 40px 15px;
+    }
+
+    .categories h2,
+    .featured-listings h2,
+    .how-it-works h2 {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+
+    /* Categories */
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .category-icon {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .category-card {
+        padding: 20px;
+    }
+
+    .category-card h3 {
+        font-size: 12px;
+    }
+
+    .category-card p {
+        font-size: 11px;
+    }
+
+    /* Listings Grid */
+    .listings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .listing-image {
+        height: 200px;
+    }
+
+    /* Steps */
+    .steps {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    /* CTA */
+    .cta h2 {
+        font-size: 22px;
+    }
+
+    .cta p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .cta-btn {
+        padding: 12px 30px;
+    }
+
+    /* Form */
+    .form-wrapper {
+        padding: 20px;
+        margin: 20px 15px;
+    }
+
+    .form-header h1 {
+        font-size: 24px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        padding: 15px;
+    }
+
+    .filter-group {
+        margin-bottom: 15px;
+        padding-bottom: 15px;
+    }
+
+    /* Ad Detail */
+    .main-image {
+        height: 250px;
+        margin-bottom: 15px;
+    }
+
+    .ad-info h1 {
+        font-size: 20px;
+        margin-bottom: 12px;
+    }
+
+    .price-condition {
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .price {
+        font-size: 24px;
+    }
+
+    .ad-item {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .ad-item-image {
+        width: 100%;
+        height: 200px;
+    }
+
+    .ad-item-actions {
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .ad-item-btn {
+        flex: 1;
+    }
+
+    /* My Ads */
+    .my-ads-wrapper {
+        padding: 20px;
+        margin: 20px 0;
+    }
+
+    .my-ads-wrapper h1 {
+        font-size: 24px;
+    }
+
+    .tabs {
+        gap: 10px;
+        overflow-x: auto;
+    }
+
+    .tab-btn {
+        padding: 10px 15px;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    /* Contact */
+    .contact-header h1 {
+        font-size: 24px;
+    }
+
+    .contact-form-section,
+    .contact-info-section {
+        padding: 20px;
+    }
+
+    /* Footer */
+    .footer {
+        padding: 25px 15px 15px;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .footer-section h3 {
+        font-size: 14px;
+    }
+
+    .footer-section ul li {
+        font-size: 12px;
+    }
+
+    /* Modal */
+    .modal-content {
+        width: 95%;
+        padding: 20px;
+    }
+
+    /* Search Bar */
+    .search-section {
+        padding: 20px 15px;
+    }
+
+    /* Listings Header */
+    .listings-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .listings-header h2 {
+        font-size: 20px;
+    }
+
+    .sort-options {
+        width: 100%;
+    }
+
+    .sort-options select {
+        flex: 1;
+    }
+}
+
+/* Very small phones (320px and down) */
+@media (max-width: 320px) {
+    .logo h1 {
+        font-size: 16px;
+    }
+
+    .hero-content h2 {
+        font-size: 20px;
+    }
+
+    .search-input {
+        font-size: 13px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+
+    .category-card {
+        padding: 15px;
+    }
+
+    .category-icon {
+        font-size: 28px;
+    }
+
+    .listings-grid {
+        gap: 10px;
+    }
+
+    .listing-title {
+        font-size: 13px;
+    }
+
+    .listing-price {
+        font-size: 16px;
+    }
+
+    .form-wrapper {
+        padding: 15px;
+    }
+
+    .submit-btn {
+        padding: 12px;
+    }
+
+    .ad-item-actions {
+        flex-direction: column;
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-height: 500px) and (orientation: landscape) {
+    .hero {
+        padding: 30px 20px;
+    }
+
+    .hero-content h2 {
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    .hero-content p {
+        font-size: 14px;
+        margin-bottom: 15px;
+    }
+
+    .search-wrapper {
+        gap: 5px;
+    }
+
+    .search-input {
+        padding: 10px 15px;
+    }
+
+    .search-btn {
+        padding: 10px 20px;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar,
+    .footer,
+    .post-btn,
+    button {
+        display: none;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    body {
+        background: white;
+    }
+
+    .listing-card,
+    .ad-detail-wrapper {
+        box-shadow: none;
+        border: 1px solid #ddd;
+    }
+}

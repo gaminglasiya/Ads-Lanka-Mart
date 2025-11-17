@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register - Ads Lanka Mart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .login-container {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .login-header h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .auth-tab {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            color: #999;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab.active {
+            color: #e74c3c;
+            border-bottom-color: #e74c3c;
+        }
+
+        .auth-tab:hover {
+            color: #333;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 14px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 5px rgba(231, 76, 60, 0.2);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .message {
+            padding: 12px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .message.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .demo-info {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: #999;
+            font-size: 13px;
+        }
+
+        .home-link {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .home-link a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .home-link a:hover {
+            text-decoration: underline;
+        }
+
+        .security-note {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #2c3e50;
+            border-left: 4px solid #3498db;
+        }
+
+        .security-note h4 {
+            margin: 0 0 8px 0;
+            color: #2c3e50;
+        }
+
+        .security-note ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .security-note li {
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                margin: 20px;
+                padding: 20px;
+            }
+
+            .login-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>🏪 Ads Lanka Mart</h1>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="browse.html">Browse Ads</a></li>
+                    <li><a href="public-ads.html">🌍 Public Ads</a></li>
+                </ul>
+                <button class="post-btn" onclick="alert('⚠️ Please login first to post ads'); window.location.href='login.html';">
+                    + Post Your Ad Free
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="login-container">
+            <div class="login-header">
+                <h1>🔐 User Account</h1>
+                <p>Login or Register to protect your ads</p>
+            </div>
+
+            <!-- Demo Info -->
+            <div class="demo-info">
+                <strong>📝 Demo Account:</strong><br>
+                Phone: +94 71 234 5678<br>
+                Password: john123<br>
+                (Try this to test the system!)
+            </div>
+
+            <!-- Auth Tabs -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+                <button class="auth-tab" onclick="switchTab('register')">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active">
+                <div id="loginMessage" class="message"></div>
+
+                <div class="form-group">
+                    <label for="loginPhone">Phone Number *</label>
+                    <input type="tel" id="loginPhone" name="phone" placeholder="+94 71 234 5678" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password *</label>
+                    <input type="password" id="loginPassword" name="password" placeholder="Enter your password" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Login</button>
+
+                <div class="divider">OR</div>
+
+                <p style="text-align: center; color: #666; font-size: 13px;">
+                    Don't have an account? <a href="#" onclick="switchTab('register')" style="color: #e74c3c; font-weight: bold;">Register here</a>
+                </p>
+            </form>
+
+            <!-- Register Form -->
+            <form id="registerForm" class="auth-form">
+                <div id="registerMessage" class="message"></div>
+
+                <div class="form-group">
+                    <label for="regName">Full Name *</label>
+                    <input type="text" id="regName" name="name" placeholder="Your full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regPhone">Phone Number *</label>
+                    <input type="tel" id="regPhone" name="phone" placeholder="+94 71 234 5678" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" name="email" placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="regPassword">Password *</label>
+                    <input type="password" id="regPassword" name="password" placeholder="Create a password (min 6 chars)" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password *</label>
+                    <input type="password" id="regConfirmPassword" name="confirmPassword" placeholder="Confirm your password" required>
+                </div>
+
+                <button type="submit" class="submit-btn">Create Account</button>
+
+                <div class="divider">OR</div>
+
+                <p style="text-align: center; color: #666; font-size: 13px;">
+                    Already have an account? <a href="#" onclick="switchTab('login')" style="color: #e74c3c; font-weight: bold;">Login here</a>
+                </p>
+            </form>
+
+            <!-- Security Info -->
+            <div class="security-note">
+                <h4>🔒 Why Do You Need to Login?</h4>
+                <ul>
+                    <li>✅ Only you can edit/delete your own ads</li>
+                    <li>✅ Protects your listings from others</li>
+                    <li>✅ Your data is stored safely locally</li>
+                    <li>✅ Simple, no registration fees</li>
+                    <li>✅ Free account creation</li>
+                </ul>
+            </div>
+
+            <div class="home-link">
+                <a href="index.html">← Back to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ads Lanka Mart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        // Switch between login and register tabs
+        function switchTab(tab) {
+            // Hide all forms
+            document.getElementById('loginForm').classList.remove('active');
+            document.getElementById('registerForm').classList.remove('active');
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.auth-tab').forEach(btn => btn.classList.remove('active'));
+
+            // Show selected form and mark tab as active
+            if (tab === 'login') {
+                document.getElementById('loginForm').classList.add('active');
+                document.querySelectorAll('.auth-tab')[0].classList.add('active');
+            } else {
+                document.getElementById('registerForm').classList.add('active');
+                document.querySelectorAll('.auth-tab')[1].classList.add('active');
+            }
+
+            // Clear messages
+            document.getElementById('loginMessage').innerHTML = '';
+            document.getElementById('registerMessage').innerHTML = '';
+        }
+
+        // Show message
+        function showMessage(elementId, message, type) {
+            const messageEl = document.getElementById(elementId);
+            messageEl.textContent = message;
+            messageEl.className = 'message ' + type;
+        }
+
+        // Handle login form
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const phone = document.getElementById('loginPhone').value.trim();
+            const password = document.getElementById('loginPassword').value;
+
+            if (!phone || !password) {
+                showMessage('loginMessage', '❌ Please fill all fields!', 'error');
+                return;
+            }
+
+            const result = auth.loginUser(phone, password);
+
+            if (result.success) {
+                showMessage('loginMessage', '✅ ' + result.message, 'success');
+                setTimeout(() => {
+                    window.location.href = 'my-ads.html';
+                }, 1000);
+            } else {
+                showMessage('loginMessage', '❌ ' + result.error, 'error');
+            }
+        });
+
+        // Handle register form
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('regName').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+
+            // Validation
+            if (!name || !phone || !password) {
+                showMessage('registerMessage', '❌ Please fill all required fields!', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showMessage('registerMessage', '❌ Password must be at least 6 characters!', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showMessage('registerMessage', '❌ Passwords do not match!', 'error');
+                return;
+            }
+
+            // Register user
+            const result = auth.registerUser(phone, name, email, password);
+
+            if (result.success) {
+                showMessage('registerMessage', '✅ ' + result.message + ' Now login!', 'success');
+                
+                // Auto-login the user
+                const loginResult = auth.loginUser(phone, password);
+                if (loginResult.success) {
+                    setTimeout(() => {
+                        window.location.href = 'post-ad.html';
+                    }, 1500);
+                }
+            } else {
+                showMessage('registerMessage', '❌ ' + result.error, 'error');
+            }
+
+            // Clear form
+            document.getElementById('registerForm').reset();
+        });
+
+        // Check if already logged in
+        document.addEventListener('DOMContentLoaded', function() {
+            if (auth.isLoggedIn()) {
+                const user = auth.getCurrentUser();
+                alert('✅ Already logged in as: ' + user.name);
+                window.location.href = 'my-ads.html';
+            }
+        });
+    </script>
+</body>
+</html>

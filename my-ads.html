@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Ads - Ads Lanka Mart</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>🛍️ Ads Lanka Mart</h1>
+                    </a>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html">All Ads</a></li>
+                    <li><a href="browse.html">Browse</a></li>
+                    <li><a href="post-ad.html">Post</a></li>
+                    <li><a href="my-ads.html" class="active">My Ads</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+                <button class="post-btn" onclick="window.location.href='post-ad.html'">
+                    + Post Your Ad Free
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="my-ads-wrapper">
+            <h1>My Ads</h1>
+            <p class="subtitle">Manage all your posted ads in one place</p>
+
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchTab('active')">Active Ads</button>
+                <button class="tab-btn" onclick="switchTab('sold')">Sold</button>
+                <button class="tab-btn" onclick="switchTab('draft')">Drafts</button>
+            </div>
+
+            <div id="activeTab" class="tab-content active">
+                <div id="activeAdsList" class="ads-list">
+                    <!-- Active ads loaded here -->
+                </div>
+            </div>
+
+            <div id="soldTab" class="tab-content" style="display:none;">
+                <div id="soldAdsList" class="ads-list">
+                    <!-- Sold ads loaded here -->
+                </div>
+            </div>
+
+            <div id="draftTab" class="tab-content" style="display:none;">
+                <div id="draftAdsList" class="ads-list">
+                    <!-- Draft ads loaded here -->
+                </div>
+            </div>
+
+            <div id="noAds" class="no-results">
+                <p>You haven't posted any ads yet.</p>
+                <button class="cta-btn" onclick="window.location.href='post-ad.html'">
+                    Post Your First Ad
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>About Ads Lanka Mart</h3>
+                    <p>Your trusted platform for buying and selling goods locally in Sri Lanka</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Ads Lanka Mart. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/db.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.5.0/firebase-database.js"></script>
+    <script src="js/firebase-sync.js"></script>
+    <script src="js/my-ads.js"></script>
+</body>
+</html>
