@@ -16,23 +16,41 @@ class FirebaseSync {
         };
         
         this.isFirebaseReady = false;
-        this.initFirebase();
+        this.db = null;
+        this.initFirebaseWithDelay();
+    }
+
+    // Initialize Firebase with a small delay to ensure SDK is loaded
+    initFirebaseWithDelay() {
+        if (typeof firebase !== 'undefined') {
+            this.initFirebase();
+        } else {
+            // Wait for Firebase SDK to load
+            setTimeout(() => this.initFirebaseWithDelay(), 100);
+        }
     }
 
     // Initialize Firebase
     initFirebase() {
         // Check if Firebase is already loaded
-        if (typeof firebase !== 'undefined') {
+        if (typeof firebase !== 'undefined' && !this.isFirebaseReady) {
             try {
                 firebase.initializeApp(this.config);
                 this.db = firebase.database();
                 this.isFirebaseReady = true;
                 console.log('✅ Firebase connected to cloud database!');
             } catch (error) {
-                console.log('ℹ️ Firebase error (using local storage fallback):', error.message);
-                this.useLocalStorageFallback();
+                if (error.code !== 'app/duplicate-app') {
+                    console.log('ℹ️ Firebase error (using local storage fallback):', error.message);
+                    this.useLocalStorageFallback();
+                } else {
+                    // App already initialized
+                    this.db = firebase.database();
+                    this.isFirebaseReady = true;
+                    console.log('✅ Firebase already initialized!');
+                }
             }
-        } else {
+        } else if (!this.isFirebaseReady) {
             console.log('ℹ️ Firebase SDK not loaded yet, using local storage');
             this.useLocalStorageFallback();
         }
